@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="presentation">
+<style>
+  .fita { animation: fita 46.9s linear infinite; }
+  @keyframes fita { to { transform: translateX(-2112px); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><clipPath id="c"><rect width="1200" height="40" rx="4"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="1200" height="40" fill="#ff5330"/>
+  <g class="fita" fill="#fff" font-family="'DM Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="500" letter-spacing="2.2"><text x="0" y="25">REDES</text><circle cx="78" cy="20" r="2.6"/><text x="106" y="25">CIBERSEGURANÇA</text><circle cx="274" cy="20" r="2.6"/><text x="302" y="25">CIÊNCIA DE DADOS</text><circle cx="490" cy="20" r="2.6"/><text x="518" y="25">ENGENHARIA DE SOFTWARE</text><circle cx="766" cy="20" r="2.6"/><text x="794" y="25">FULL STACK</text><circle cx="922" cy="20" r="2.6"/><text x="950" y="25">CLOUD</text><circle cx="1028" cy="20" r="2.6"/><text x="1056" y="25">REDES</text><circle cx="1134" cy="20" r="2.6"/><text x="1162" y="25">CIBERSEGURANÇA</text><circle cx="1330" cy="20" r="2.6"/><text x="1358" y="25">CIÊNCIA DE DADOS</text><circle cx="1546" cy="20" r="2.6"/><text x="1574" y="25">ENGENHARIA DE SOFTWARE</text><circle cx="1822" cy="20" r="2.6"/><text x="1850" y="25">FULL STACK</text><circle cx="1978" cy="20" r="2.6"/><text x="2006" y="25">CLOUD</text><circle cx="2084" cy="20" r="2.6"/><text x="2112" y="25">REDES</text><circle cx="2190" cy="20" r="2.6"/><text x="2218" y="25">CIBERSEGURANÇA</text><circle cx="2386" cy="20" r="2.6"/><text x="2414" y="25">CIÊNCIA DE DADOS</text><circle cx="2602" cy="20" r="2.6"/><text x="2630" y="25">ENGENHARIA DE SOFTWARE</text><circle cx="2878" cy="20" r="2.6"/><text x="2906" y="25">FULL STACK</text><circle cx="3034" cy="20" r="2.6"/><text x="3062" y="25">CLOUD</text><circle cx="3140" cy="20" r="2.6"/><text x="3168" y="25">REDES</text><circle cx="3246" cy="20" r="2.6"/><text x="3274" y="25">CIBERSEGURANÇA</text><circle cx="3442" cy="20" r="2.6"/><text x="3470" y="25">CIÊNCIA DE DADOS</text><circle cx="3658" cy="20" r="2.6"/><text x="3686" y="25">ENGENHARIA DE SOFTWARE</text><circle cx="3934" cy="20" r="2.6"/><text x="3962" y="25">FULL STACK</text><circle cx="4090" cy="20" r="2.6"/><text x="4118" y="25">CLOUD</text><circle cx="4196" cy="20" r="2.6"/></g>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 36" width="92" height="36" role="img" aria-label="04">
+<style>
+  .ponto { animation: ponto 2s ease-in-out infinite; }
+  @keyframes ponto { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x=".75" y=".75" width="90.5" height="34.5" rx="4" fill="#08070d" stroke="#ff5330" stroke-width="1.5"/>
+<circle class="ponto" cx="17" cy="18" r="4" fill="#ff5330"/>
+<line x1="28" y1="18" x2="44" y2="18" stroke="#ff5330" stroke-opacity=".6"/>
+<text x="67" y="24" text-anchor="middle" font-family="'DM Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="500" fill="#ffffff" letter-spacing="1">04</text>
+</svg>

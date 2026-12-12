@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Cursor, FieldCanvas, Progress } from './components/Efeitos'
 import { Icon, Mark } from './components/Icon'
+import { AcademyVisual, PharosVisual } from './components/Visuais'
+import './visuais.css'
 import {
   argos, conhecimentos, contato, integrador, interesses, metodo, oportunidades, perfil, projetos, sobre, trajetoria,
   type Projeto,
@@ -10,6 +12,9 @@ const NAV = [
   ['inicio', 'Origem'], ['sobre', 'Perfil'], ['conhecimentos', 'Sinais'],
   ['projetos', 'Órbitas'], ['trajetoria', 'Trajetória'], ['contato', 'Contato'],
 ] as const
+
+// Faixa laranja: o texto é repetido para que cada metade seja sempre mais larga que a tela.
+const FAIXA = Array.from({ length: 4 }, () => ['REDES', 'CIBERSEGURANÇA', 'CIÊNCIA DE DADOS', 'ENGENHARIA DE SOFTWARE', 'FULL STACK', 'CLOUD']).flat()
 
 const dois = (n: number) => String(n).padStart(2, '0')
 const semPonto = (s: string) => s.replace(/\.$/, '')
@@ -135,9 +140,9 @@ export default function App() {
 
         <div className="telemetry" aria-hidden="true">
           <div>
-            {[0, 1].map((k) => (
-              <span key={k}>
-                REDES <i /> CIBERSEGURANÇA <i /> CIÊNCIA DE DADOS <i /> ENGENHARIA DE SOFTWARE <i /> FULL STACK <i /> CLOUD <i />{' '}
+            {[0, 1].map((metade) => (
+              <span key={metade} className="telemetry__run">
+                {FAIXA.map((t, i) => <span key={i}>{t}<i /></span>)}
               </span>
             ))}
           </div>
@@ -273,11 +278,11 @@ export default function App() {
             <div className="project-pair">
               <ProjectCard
                 p={PHAROS} mod="pharos" n="02" tag="GPS / FROTA / CAMPO"
-                visual={<><div className="radar"><i /><i /><i /><b /></div><div className="route"><span /><span /><span /></div></>}
+                visual={<PharosVisual />}
               />
               <ProjectCard
                 p={MYACADEMY} mod="academy" n="03" tag="APRENDIZADO / PROGRESSO / OFFLINE"
-                visual={<div className="knowledge-orbits"><i /><i /><i /><b>▶</b></div>}
+                visual={<AcademyVisual />}
               />
             </div>
           </div>

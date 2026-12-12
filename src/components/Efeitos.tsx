@@ -19,7 +19,7 @@ export function FieldCanvas() {
 
     const resize = () => {
       const r = Math.min(devicePixelRatio || 1, 2)
-      w = innerWidth; h = innerHeight
+      w = document.documentElement.clientWidth; h = innerHeight
       canvas.width = w * r; canvas.height = h * r
       canvas.style.width = `${w}px`; canvas.style.height = `${h}px`
       ctx.setTransform(r, 0, 0, r, 0, 0)

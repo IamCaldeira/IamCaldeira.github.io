@@ -1,0 +1,46 @@
+/* Cenas animadas dos cartões Pharos e MyAcademy (src/components/Visuais.tsx) */
+.vis { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vis text { font: 400 10px "DM Mono", ui-monospace, monospace; letter-spacing: .12em; fill: #6e6b80; }
+
+/* Pharos */
+.ph-quadras rect { fill: rgba(142, 162, 255, .05); stroke: rgba(142, 162, 255, .14); }
+.ph-anel { fill: none; stroke: rgba(190, 191, 225, .2); }
+.ph-varredura { animation: ph-gira 4.5s linear infinite; }
+.ph-trilha { fill: none; stroke: rgba(220, 223, 255, .18); stroke-width: 2; stroke-dasharray: 3 6; }
+.ph-percorrida { fill: none; stroke: #ff5330; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ph-traco 9s linear infinite; filter: drop-shadow(0 0 4px rgba(255, 83, 48, .6)); }
+.ph-parada { fill: #171421; stroke: #8ea2ff; stroke-width: 1.4; animation: ph-foto 9s linear infinite; }
+.ph-flash { fill: #fff; opacity: 0; animation: ph-flash 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+.ph-carro circle { fill: #ff5330; }
+.ph-carro-halo { opacity: .5; animation: ph-halo 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ph-ping { fill: none; stroke: #dcdfff; animation: ph-ping 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ph-ping--2 { animation-delay: 1.2s; }
+@keyframes ph-gira { to { transform: rotate(360deg); } }
+@keyframes ph-traco { to { stroke-dashoffset: 0; } }
+@keyframes ph-foto { 0% { fill: #ff5330; stroke: #ff5330; } 6%, 100% { fill: #171421; stroke: #8ea2ff; } }
+@keyframes ph-flash { 0% { opacity: .9; transform: scale(1); } 5% { opacity: 0; transform: scale(3.2); } 100% { opacity: 0; } }
+@keyframes ph-halo { from { transform: scale(1); opacity: .55; } to { transform: scale(3.4); opacity: 0; } }
+@keyframes ph-ping { from { transform: scale(1); opacity: .8; } to { transform: scale(4.5); opacity: 0; } }
+
+/* MyAcademy */
+.ac-orbita { fill: none; stroke: rgba(190, 191, 225, .26); }
+.ac-planeta circle { fill: #8ea2ff; filter: drop-shadow(0 0 5px rgba(142, 162, 255, .8)); }
+.ac-play { fill: #ff5330; filter: drop-shadow(0 0 14px rgba(255, 83, 48, .45)); }
+.ac-pulso { fill: none; stroke: #ff5330; animation: ac-pulso 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ac-pulso--2 { animation-delay: 1.3s; }
+.ac-linha { fill: rgba(220, 223, 255, .5); transform-box: fill-box; transform-origin: left; animation: ac-escreve 6s ease-in-out infinite; }
+.ac-linha--2 { animation-name: ac-escreve-2; fill: rgba(220, 223, 255, .3); }
+.ac-trilho { fill: rgba(220, 223, 255, .12); }
+.ac-progresso { fill: #ff5330; transform-box: fill-box; transform-origin: left; animation: ac-progresso 12s linear infinite; }
+.ac-nota path { fill: #dcdfff; }
+.ac-nota { animation: ac-nota 12s ease-out infinite; }
+@keyframes ac-pulso { from { transform: scale(1); opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes ac-escreve { 0% { transform: scaleX(0); opacity: 1; } 25%, 80% { transform: scaleX(1); opacity: 1; } 95%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes ac-escreve-2 { 0%, 25% { transform: scaleX(0); opacity: 1; } 45%, 80% { transform: scaleX(1); opacity: 1; } 95%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes ac-progresso { from { transform: scaleX(.05); } to { transform: scaleX(1); } }
+@keyframes ac-nota { 0%, 62% { opacity: 0; transform: translate(196px, -14px); } 66%, 96% { opacity: 1; transform: translate(196px, -4px); } 100% { opacity: 0; transform: translate(196px, -4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .vis *, .vis { animation: none !important; }
+  .ph-percorrida { stroke-dashoffset: .45; }
+  .ac-progresso { transform: scaleX(.64); }
+}
