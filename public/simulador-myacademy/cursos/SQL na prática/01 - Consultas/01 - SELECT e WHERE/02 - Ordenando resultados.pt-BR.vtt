@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Para ordenar, use ORDER BY.
+
+2
+00:00:04.200 --> 00:00:08.200
+DESC coloca do maior para o menor.
+
+3
+00:00:08.400 --> 00:00:12.400
+E LIMIT corta o resultado nas primeiras linhas.

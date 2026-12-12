@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+O git init cria o repositório na pasta atual.
+
+2
+00:00:04.200 --> 00:00:08.200
+O git add escolhe o que vai entrar no próximo commit.
+
+3
+00:00:08.400 --> 00:00:12.400
+E o commit grava esse retrato com uma mensagem.

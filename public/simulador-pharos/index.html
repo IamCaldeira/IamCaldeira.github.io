@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador do Pharos · servidor, painel e aplicativo de verdade, no navegador</title>
+    <link rel="stylesheet" href="servidor/web/fa/css/all.min.css" />
+    <link rel="stylesheet" href="celular/app.css" />
+    <link rel="icon" type="image/png" href="icone.png" />
+    <style>
+      :root {
+        --marinho: #0b1f3d; --azul: #0f3d7a; --ambar: #f9a825; --tinta: #16233a; --suave: #5b6880; --linha: #dde3ec; --fundo: #f3f6fa;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); background: var(--fundo); color: var(--tinta); overflow: hidden; }
+      button { font: inherit; cursor: pointer; }
+      a { color: inherit; }
+
+      /* ---------- topo ---------- */
+      .topo { display: flex; align-items: center; gap: 14px; padding: 10px 20px; background: var(--marinho); color: #fff; border-bottom: 3px solid var(--ambar); }
+      .marca img { height: 30px; display: block; }
+      .topo .sub { color: #9fb0c9; font-size: 13px; }
+      .topo nav { margin-left: auto; display: flex; gap: 8px; }
+      .topo nav a, .topo nav button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px; border: 1px solid #23395c; background: #102849; color: #e6edf7; text-decoration: none; font-size: 13px; font-weight: 600; }
+      .topo nav a:hover, .topo nav button:hover { border-color: var(--ambar); }
+
+      /* ---------- roteiro + guia ---------- */
+      .roteiro { display: flex; align-items: center; gap: 14px; padding: 8px 20px; background: #fff; border-bottom: 1px solid var(--linha); font-size: 13px; color: var(--suave); }
+      .roteiro code { font: 600 12.5px ui-monospace, Consolas, monospace; color: var(--tinta); background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; padding: 2px 7px; }
+      .guia { display: flex; align-items: center; gap: 12px; margin-left: auto; min-width: 0; }
+      .guia-n { font: 800 11px/1 inherit; letter-spacing: .1em; text-transform: uppercase; color: var(--azul); white-space: nowrap; }
+      .guia-titulo { color: var(--tinta); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .guia-barra { width: 110px; height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; flex: none; }
+      .guia-barra span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--azul), var(--ambar)); transition: width .4s; }
+      .guia.sem-dicas .guia-n, .guia.sem-dicas .guia-titulo, .guia.sem-dicas .guia-barra { display: none; }
+      .roteiro button.botao { border: 1px solid var(--linha); background: #fff; border-radius: 8px; padding: 5px 10px; font-weight: 600; font-size: 12.5px; color: var(--tinta); white-space: nowrap; }
+      .roteiro button.botao i { margin-right: 4px; color: var(--suave); }
+      .alternar { display: none; border: 1px solid var(--linha); border-radius: 9px; overflow: hidden; flex: none; }
+      .alternar button { border: 0; background: #fff; padding: 6px 12px; font-weight: 700; font-size: 12.5px; color: var(--suave); }
+      .alternar button[aria-pressed='true'] { background: var(--azul); color: #fff; }
+
+      /* ---------- mesa ---------- */
+      .mesa { position: relative; overflow: hidden; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; min-height: 0;
+        background: radial-gradient(1100px 600px at 85% 0%, #1d3d6e 0%, transparent 60%), radial-gradient(900px 500px at 0% 100%, #3a2c0c 0%, transparent 55%), #0b1322; }
+      .janela { background: #fff; border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+      .barra-titulo { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; background: #e9ecf1; font-size: 12.5px; color: #3d4556; flex: none; }
+      .barra-titulo .controles { margin-left: auto; display: flex; gap: 4px; color: #6b7385; font-size: 11px; }
+      .barra-titulo .controles button { border: 0; background: none; color: inherit; width: 26px; height: 22px; border-radius: 4px; }
+      .barra-titulo .controles button:hover { background: rgba(255,255,255,.12); }
+
+      .navegador { min-height: 0; }
+      .abas { display: flex; align-items: end; gap: 6px; height: 40px; padding: 0 10px; background: #dee1e6; flex: none; }
+      .semaforo { display: flex; gap: 7px; padding: 0 8px 13px 2px; }
+      .semaforo i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+      .semaforo i:nth-child(2) { background: #febc2e; } .semaforo i:nth-child(3) { background: #28c840; }
+      .aba { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; width: 240px; background: #fff; border-radius: 9px 9px 0 0; font-size: 12.5px; color: #2b2f38; }
+      .aba img { width: 16px; height: 16px; }
+      .aba span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .aba i { font-size: 11px; color: #7a8090; }
+      .barra-endereco { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #fff; border-bottom: 1px solid #e3e5e9; flex: none; }
+      .barra-endereco button { border: 0; background: none; width: 30px; height: 30px; border-radius: 50%; color: #4a5060; }
+      .barra-endereco button:hover { background: #eef0f3; }
+      .endereco { flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 16px; background: #f1f3f4; font-size: 13.5px; color: #202124; overflow: hidden; white-space: nowrap; }
+      .endereco i { font-size: 11px; color: #5f6368; }
+      .endereco .resto { color: #70757a; }
+      .navegador iframe { flex: 1; width: 100%; border: 0; background: #f4f6f9; }
+
+      /* terminal flutuante (o servidor.py rodando) */
+      .terminal { position: absolute; left: 34px; bottom: 30px; z-index: 5; width: min(640px, calc(100% - 460px)); background: #0c0c0c; transition: transform .3s, opacity .3s; }
+      .terminal .barra-titulo { background: #1f1f1f; color: #d4d4d4; cursor: default; }
+      .terminal pre { margin: 0; padding: 10px 12px; font: 8.6px/1.18 'Cascadia Mono', Consolas, ui-monospace, monospace; color: #cccccc; white-space: pre; overflow: auto; max-height: 300px; }
+      .terminal pre .cmd { color: #f1f1f1; }
+      .terminal pre .vivo::after { content: '▌'; animation: pisca 1s steps(1) infinite; }
+      .terminal .log { color: #8b95a7; }
+      @keyframes pisca { 50% { opacity: 0; } }
+      .terminal.minimizado { transform: translateY(20px) scale(.96); opacity: 0; pointer-events: none; }
+      .chip-terminal { position: absolute; left: 34px; bottom: 30px; z-index: 5; display: flex; align-items: center; gap: 8px; border: 1px solid #2d3a52; border-radius: 9px; background: #111827; color: #d6deeb; font-size: 12.5px; padding: 7px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      .chip-terminal .ponto { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+
+      /* ---------- carregando ---------- */
+      #carregando { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--marinho); color: #e6edf7; transition: opacity .4s; }
+      #carregando.saindo { opacity: 0; pointer-events: none; }
+      #carregando .caixa { width: min(460px, 90vw); text-align: center; }
+      #carregando img { height: 54px; margin-bottom: 18px; }
+      #carregando h2 { margin: 0 0 6px; font-size: 19px; }
+      #carregando p { margin: 0 0 16px; color: #9fb0c9; font-size: 14px; }
+      #carregando .barra { height: 6px; border-radius: 3px; background: #1a3157; overflow: hidden; }
+      #carregando .barra span { display: block; height: 100%; width: 4%; background: var(--ambar); transition: width .5s; }
+      #carregando .erro { color: #ffb4a8; }
+
+      /* ---------- balão do guia ---------- */
+      .balao { position: fixed; z-index: 30; width: 290px; padding: 14px 16px; border-radius: 14px; background: #0d1a2e; color: #fff; font-size: 13.5px; line-height: 1.45;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, .4), 0 0 0 1px rgba(249, 168, 37, .45); transition: left .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1); }
+      .balao::before { content: ''; position: absolute; top: 24px; border: 8px solid transparent; }
+      .balao[data-lado='esquerda']::before { left: -8px; border-left: 0; border-right-color: #0d1a2e; }
+      .balao[data-lado='direita']::before { right: -8px; border-right: 0; border-left-color: #0d1a2e; }
+      .balao[data-lado='cima']::before { top: -8px; left: 28px; border-top: 0; border-bottom-color: #0d1a2e; }
+      .balao.entra { animation: balao .35s cubic-bezier(.2,.8,.2,1); }
+      @keyframes balao { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+      .balao-topo { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+      .balao-n { font-weight: 800; font-size: 11px; color: #0d1a2e; background: var(--ambar); border-radius: 99px; padding: 3px 7px; }
+      .balao-titulo { font-weight: 800; font-size: 14.5px; flex: 1; }
+      .balao-fechar { border: 0; background: none; color: #9fb0c9; width: 26px; height: 26px; border-radius: 50%; }
+      .balao-fechar:hover { background: rgba(255,255,255,.1); color: #fff; }
+      .balao-texto code { font: 600 12.5px ui-monospace, Consolas, monospace; background: rgba(255,255,255,.12); padding: 1px 5px; border-radius: 4px; }
+      .balao-acao { margin-top: 10px; border: 0; border-radius: 8px; background: var(--ambar); color: #0d1a2e; font-weight: 800; padding: 7px 12px; }
+
+      /* ---------- como funciona ---------- */
+      #dlgComo { border: 0; border-radius: 16px; padding: 0; width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: 0 30px 70px rgba(8,20,40,.4); color: var(--tinta); }
+      #dlgComo::backdrop { background: rgba(8, 14, 26, .6); }
+      #dlgComo header { background: var(--marinho); color: #fff; padding: 18px 22px; display: flex; align-items: center; gap: 10px; border-bottom: 3px solid var(--ambar); }
+      #dlgComo header h2 { margin: 0; font-size: 18px; flex: 1; }
+      #dlgComo header button { border: 0; background: none; color: #fff; font-size: 18px; }
+      #dlgComo .corpo { padding: 6px 22px 20px; overflow: auto; }
+      #dlgComo h3 { font-size: 14px; margin: 18px 0 6px; color: var(--azul); }
+      #dlgComo p, #dlgComo li { font-size: 14px; color: #33405a; margin: 0 0 6px; }
+      #dlgComo ul { padding-left: 18px; margin: 0; }
+
+      @media (max-width: 1099px) {
+        .mesa { grid-template-columns: minmax(0, 1fr); padding: 12px; justify-items: center; }
+        .mesa > .navegador { width: 100%; }
+        body:not(.ver-painel) .mesa > .navegador, body.ver-painel .mesa > .suporte-celular { display: none; }
+        .terminal, .chip-terminal { display: none; }
+        .alternar { display: inline-flex; }
+        .topo .sub, .guia-titulo, .guia-barra, .roteiro .credito { display: none; }
+        .topo nav .rotulo { display: none; }
+        .roteiro { padding: 8px 12px; flex-wrap: wrap; }
+        .guia { margin-left: 0; flex-wrap: wrap; gap: 8px; }
+        .balao { left: 12px !important; right: 12px; width: auto; top: auto !important; bottom: 12px; }
+        .balao::before { display: none; }
+      }
+    </style>
+    <script>
+      // dentro de um tema do portfólio (iframe), o próprio tema já leva de volta: some o link "Portfólio"
+      if (window.top !== window.self) document.documentElement.classList.add('embutido');
+      // aberto a partir de um tema do portfólio: o botão "Portfólio" volta para esse tema
+      addEventListener('DOMContentLoaded', () => {
+        const ref = document.referrer && new URL(document.referrer);
+        const link = document.querySelector('[aria-label="Voltar ao portfólio"]');
+        if (link && ref && ref.origin === location.origin && !ref.pathname.includes('/simulador-')) link.href = ref.href;
+      });
+    </script>
+    <style>.embutido [aria-label="Voltar ao portfólio"] { display: none !important; }</style>
+  </head>
+  <body>
+    <header class="topo">
+      <span class="marca"><img src="servidor/web/pharos-negativo.svg" alt="Pharos" /></span>
+      <span class="sub">Simulador · servidor, painel e aplicativo de verdade, rodando no seu navegador</span>
+      <nav>
+        <a href="../" aria-label="Voltar ao portfólio"><i class="fa-solid fa-arrow-left"></i><span class="rotulo"> Portfólio</span></a>
+        <a href="https://github.com/IamCaldeira/Pharos" target="_blank" rel="noopener" aria-label="Código no GitHub"><span class="rotulo">Código no GitHub </span><i class="fa-solid fa-code"></i></a>
+        <button type="button" id="recomecar" aria-label="Recomeçar a demonstração"><i class="fa-solid fa-rotate-left"></i><span class="rotulo"> Recomeçar</span></button>
+      </nav>
+    </header>
+    <div class="roteiro">
+      <span class="credito">Prefeitura fictícia de Caldeira de Minas · <code>26 veículos</code> · dados de demonstração</span>
+      <span class="alternar" role="group" aria-label="O que mostrar">
+        <button type="button" data-ver="celular" aria-pressed="true"><i class="fa-solid fa-mobile-screen"></i> Celular</button>
+        <button type="button" data-ver="painel" aria-pressed="false"><i class="fa-solid fa-display"></i> Painel</button>
+      </span>
+      <div class="guia" id="guia" aria-live="polite">
+        <span class="guia-n"></span><span class="guia-titulo"></span><span class="guia-barra"><span></span></span>
+        <button type="button" class="botao guia-ocultar" aria-pressed="true"></button>
+        <button type="button" class="botao" id="comoFunciona"><i class="fa-solid fa-circle-question"></i>Como funciona</button>
+      </div>
+    </div>
+    <main class="mesa">
+      <section class="janela navegador" aria-label="Navegador do computador">
+        <div class="abas">
+          <span class="semaforo"><i></i><i></i><i></i></span>
+          <div class="aba"><img src="icone.png" alt="" /><span id="tituloAba">Pharos</span><i class="fa-solid fa-xmark"></i></div>
+        </div>
+        <div class="barra-endereco">
+          <button type="button" data-acao="voltar" aria-label="Voltar"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" data-acao="avancar" aria-label="Avançar"><i class="fa-solid fa-arrow-right"></i></button>
+          <button type="button" data-acao="recarregar" aria-label="Recarregar"><i class="fa-solid fa-rotate-right"></i></button>
+          <div class="endereco"><i class="fa-solid fa-circle-info"></i><span>localhost:8000</span><span class="resto" id="resto"></span></div>
+        </div>
+        <iframe id="painel" title="Painel do Pharos"></iframe>
+      </section>
+      <div class="suporte-celular" id="suporteCelular"></div>
+
+      <section class="janela terminal" id="terminal" aria-label="Terminal do servidor">
+        <div class="barra-titulo"><i class="fa-solid fa-terminal"></i> Prompt de Comando — python servidor.py
+          <span class="controles"><button type="button" id="minimizar" aria-label="Minimizar o terminal"><i class="fa-solid fa-minus"></i></button></span></div>
+        <pre id="saidaTerminal"></pre>
+      </section>
+      <button type="button" class="chip-terminal" id="chipTerminal" hidden><span class="ponto"></span> servidor.py rodando <i class="fa-solid fa-terminal"></i></button>
+    </main>
+
+    <div class="balao" id="balaoGuia" role="status" hidden>
+      <div class="balao-topo"><span class="balao-n"></span><span class="balao-titulo"></span><button type="button" class="balao-fechar" aria-label="Desativar dicas"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="balao-texto"></div>
+      <button type="button" class="balao-acao" hidden></button>
+    </div>
+
+    <dialog id="dlgComo" aria-labelledby="tituloComo">
+      <header><i class="fa-solid fa-circle-question"></i><h2 id="tituloComo">Como funciona o simulador</h2><button type="button" data-fechar aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></header>
+      <div class="corpo">
+        <h3>O servidor e o painel são os de verdade</h3>
+        <p>O pacote <code>pharos/</code> e a pasta <code>web/</code> do repositório <a href="https://github.com/IamCaldeira/Pharos" target="_blank" rel="noopener">IamCaldeira/Pharos</a> rodam aqui sem alteração, num Python que funciona dentro do navegador (Pyodide). O banco SQLite, a importação da planilha, as regras da vistoria, a marca d'água das fotos, os certificados e os relatórios em PDF são os do sistema.</p>
+        <h3>O aplicativo</h3>
+        <p>O aplicativo original é feito em Flutter para Android. Aqui ele foi refeito em HTML, tela por tela, com os mesmos textos, regras e etapas. Ele conversa com o servidor pelas mesmas rotas do app real (<code>/api/app/…</code>), com o mesmo formato de envio: as fotos chegam ao computador e passam pela mesma conferência.</p>
+        <h3>O que é simulado</h3>
+        <ul>
+          <li><b>O computador:</b> o terminal mostra o <code>servidor.py</code> aberto, e a janela do navegador mostra o painel em <code>localhost:8000</code>.</li>
+          <li><b>A rede:</b> o painel e o celular falam com o Python desta página. Nada sai do seu computador. O HTTPS do app não existe aqui, mas o pareamento confere a impressão digital do certificado de verdade.</li>
+          <li><b>A câmera:</b> as fotos saem de uma cena de demonstração, com a moldura de enquadramento do app.</li>
+          <li><b>As threads:</b> o Python do navegador não tem threads, então cada pedido é atendido na hora, um por vez.</li>
+        </ul>
+        <h3>Dados</h3>
+        <p>A prefeitura, a frota, as placas, os patrimônios e as pessoas são fictícios, criados só para esta demonstração.</p>
+        <h3>Várias pessoas ao mesmo tempo</h3>
+        <p>Cada visitante tem uma cópia própria e independente do sistema, e cada aba também. Nada é enviado para servidor nenhum. Ao recarregar a página ou tocar em <b>Recomeçar</b>, tudo volta ao início.</p>
+        <h3>Dicas</h3>
+        <p>O balão mostra o próximo passo e destaca onde clicar. Desative em <b>Desativar dicas</b> ou no ✕ do balão.</p>
+      </div>
+    </dialog>
+
+    <div id="carregando" role="status">
+      <div class="caixa">
+        <img src="servidor/web/pharos-negativo.svg" alt="" />
+        <h2>Iniciando o Pharos…</h2>
+        <p id="etapa">Baixando o Python para o navegador</p>
+        <div class="barra"><span id="progresso"></span></div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+    <script type="module" src="sim.js"></script>
+  </body>
+</html>

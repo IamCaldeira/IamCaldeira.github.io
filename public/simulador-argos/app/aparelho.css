@@ -1,0 +1,30 @@
+/* Só no simulador: sem barras de rolagem de computador, como na tela do celular. */
+html,
+body,
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Guia do simulador: o que tocar agora. */
+.sim-alvo {
+  outline: 3px solid #f28c28 !important;
+  outline-offset: 3px;
+  animation: sim-pulso 1.4s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+.sim-alvo-suave {
+  box-shadow: inset 0 0 0 3px rgba(242, 140, 40, 0.75) !important;
+}
+@keyframes sim-pulso {
+  50% {
+    outline-color: rgba(242, 140, 40, 0.25);
+    outline-offset: 7px;
+  }
+}

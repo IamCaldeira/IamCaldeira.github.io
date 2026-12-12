@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Exercícios: variáveis e tipos</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#1f2937}
+fieldset{border:1px solid #d1d5db;border-radius:10px;margin:0 0 14px;padding:12px 16px}legend{font-weight:600}
+label{display:block;padding:4px 0;cursor:pointer}.r{margin:6px 0 0;font-weight:600}.ok{color:#15803d}.no{color:#b91c1c}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:0;background:#2563eb;color:#fff;cursor:pointer}</style></head>
+<body><h1>Exercícios: variáveis e tipos</h1><p>Marque uma opção em cada pergunta e clique em <b>Conferir</b>.</p><fieldset data-certa="1"><legend>1. Qual é o tipo de <code>3.14</code>?</legend><label><input type="radio" name="q0" value="0"> int</label><label><input type="radio" name="q0" value="1"> float</label><label><input type="radio" name="q0" value="2"> str</label><p class="r"></p></fieldset><fieldset data-certa="2"><legend>2. Qual nome de variável é válido?</legend><label><input type="radio" name="q1" value="0"> 2nome</label><label><input type="radio" name="q1" value="1"> nome-completo</label><label><input type="radio" name="q1" value="2"> nome_completo</label><p class="r"></p></fieldset><fieldset data-certa="0"><legend>3. O que <code>type(True)</code> mostra?</legend><label><input type="radio" name="q2" value="0"> &lt;class 'bool'&gt;</label><label><input type="radio" name="q2" value="1"> &lt;class 'str'&gt;</label><label><input type="radio" name="q2" value="2"> &lt;class 'int'&gt;</label><p class="r"></p></fieldset>
+<button type="button" id="conferir">Conferir</button><p id="placar"></p>
+<script>document.getElementById('conferir').onclick=()=>{let a=0,t=0;document.querySelectorAll('fieldset').forEach(f=>{t++;
+const m=f.querySelector('input:checked'),r=f.querySelector('.r');if(!m){r.textContent='Sem resposta';r.className='r no';return}
+const ok=m.value===f.dataset.certa;a+=ok;r.textContent=ok?'Certo!':'Ainda não';r.className='r '+(ok?'ok':'no')});
+document.getElementById('placar').textContent=`Você acertou ${a} de ${t}.`};</script></body></html>

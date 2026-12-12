@@ -1,0 +1,27 @@
+Patrimonio;Placa;Tipo;Marca/Modelo;Carroceria;Ano;Chassi/Serie;Motor;Renavam;Secretaria;Posse;Cedido por;Cedido para;Manutenção por conta do cessionário;Local;Responsavel;Situacao
+20110;WNR9X20;Automóvel;Fiat Cronos 1.3 Drive;Sedã;2022/2022;9BDWVZCBZXB6VK952;;12676316326;Secretaria de Saúde;Próprio;;;;Garagem da Saúde;Patrícia Lopes;Parado
+20116;UCZ4L97;Automóvel;Fiat Cronos 1.3 Drive;Sedã;2022/2022;9BDF1WLVCEJY05WHT;;79705884262;Secretaria de Saúde;Próprio;;;;Garagem da Saúde;Marcos Teixeira;Parado
+20128;PCV3Y34;Automóvel;Fiat Cronos 1.3 Drive;Sedã;2022/2022;9BD6S6JR410DD3XRS;;20036878317;Secretaria de Saúde;Próprio;;;;Garagem da Saúde;Marcos Teixeira;Em uso
+20137;PXN1N53;Ambulância;Renault Master L2H2;Furgão;2021/2022;9BD78F603WYBCVZC8;;40022045801;Secretaria de Saúde;Próprio;;;;Garagem da Saúde;Carlos Mendes;Em uso
+20152;NCC1G74;Ambulância;Renault Master L2H2;Furgão;2021/2022;9BDK1DBS629DVG0MJ;;42798893178;Secretaria de Saúde;Próprio;;;;Garagem da Saúde;Carlos Mendes;Em uso
+20160;SWC6B13;Automóvel;Fiat Cronos 1.3 Drive;Sedã;2023/2023;9BDW8X8RB9KEFCACR;;14763321747;Secretaria de Saúde;Próprio;;;;Garagem da Saúde;Marcos Teixeira;Em uso
+20174;ACJ6R31;Van / Micro-ônibus;Mercedes-Benz Sprinter 416;Micro-ônibus;2020/2021;9BDSGTYJB48EX4HDD;;14554622019;Secretaria de Saúde;Próprio;;;;Garagem da Saúde;Jorge Almeida;Em uso
+20185;WXC7C93;Ônibus;Marcopolo Volare V8L Escolar;Ônibus escolar;2019/2020;9BD85P8VM821XNK21;;54285678623;Secretaria de Educação;Próprio;;;;Garagem central;Jorge Almeida;Em uso
+20189;NVA9C10;Ônibus;Marcopolo Volare V8L Escolar;Ônibus escolar;2019/2020;9BDVP28MN5X4T1Y0R;;96288677956;Secretaria de Educação;Próprio;;;;Garagem central;Patrícia Lopes;Em uso
+20206;ZDS9Y62;Ônibus;Marcopolo Volare V8L Escolar;Ônibus escolar;2019/2020;9BDTMRWVW5Z1K5X1E;;57293204343;Secretaria de Educação;Próprio;;;;Garagem central;Marcos Teixeira;Em uso
+20218;HVL3E17;Automóvel;Volkswagen Gol 1.0;Hatch;2020/2021;9BDCAMVYFLSGCUCDR;;59376949971;Secretaria de Educação;Próprio;;;;Garagem central;Carlos Mendes;Em uso
+20225;JWB4V45;Automóvel;Volkswagen Gol 1.0;Hatch;2020/2021;9BDA7VXHDTRYLVL42;;97226621154;Secretaria de Educação;Próprio;;;;Garagem central;Carlos Mendes;Em uso
+20234;SJF0S68;Caminhão;Volkswagen Delivery 11.180;Basculante;2018/2019;9BDWC1HF937V6P4CC;;17362308217;Secretaria de Obras;Próprio;;;;Pátio de máquinas;Jorge Almeida;Em uso
+20249;UVX8L59;Caminhão;Volkswagen Delivery 11.180;Basculante;2018/2019;9BDNZASE5TR8VWC0R;;97301512277;Secretaria de Obras;Próprio;;;;Pátio de máquinas;Luciana Ferreira;Parado
+20265;;Motoniveladora;Caterpillar 120K;;2017;9BD7DFR5KLG1NZ52V;;;Secretaria de Obras;Próprio;;;;Pátio de máquinas;Sônia Ribeiro;Em uso
+20280;;Retroescavadeira;JCB 3CX Retroescavadeira;;2021;9BDHY1D4U2BM8X9VY;;;Secretaria de Obras;Próprio;;;;Pátio de máquinas;Patrícia Lopes;Em uso
+20290;TAW6A68;Caminhonete / Utilitário;Toyota Hilux CD 2.8;Picape;2021/2022;9BDJAZGKRDK9HYCT7;;18458529489;Secretaria de Obras;Próprio;;;;Pátio de máquinas;Paulo Vieira;Em uso
+20302;;Trator;Massey Ferguson 4275;;2016;9BD7Y5A4WTSHFXY8M;;;Secretaria de Agricultura;Próprio;;;;Zona rural;Paulo Vieira;Em uso
+20319;;Trator;Massey Ferguson 4275;;2016;9BDXL6CT1G812C9E0;;;Secretaria de Agricultura;Próprio;;;;Zona rural;Marcos Teixeira;Em uso
+20331;HXM2L77;Caminhonete / Utilitário;Fiat Strada Freedom;Picape;2022/2023;9BDY7ZGCU1RTADDD8;;39733057741;Secretaria de Agricultura;Próprio;;;;Zona rural;Luciana Ferreira;Em uso
+20337;DGV5M14;Automóvel;Fiat Cronos 1.3 Drive;Sedã;2022/2022;9BD68F85GR6UT8CS1;;81746190218;Secretaria de Administração;Próprio;;;;Paço municipal;Sônia Ribeiro;Em uso
+20350;FKY1V07;Automóvel;Fiat Cronos 1.3 Drive;Sedã;2022/2022;9BDC4X612ZX9CB7DB;;73054267252;Secretaria de Administração;Próprio;;;;Paço municipal;Patrícia Lopes;Em uso
+20358;MMN3W21;Automóvel;Chevrolet Onix 1.0;Hatch;2021/2022;9BDSWUZNUDP02CBTW;;79126646737;Secretaria de Administração;Próprio;;;;Paço municipal;Carlos Mendes;Em uso
+20362;NGF1L38;Automóvel;Chevrolet Spin 1.8 LT;Monovolume;2020/2021;9BDSCZMGH7AS8MPUB;;24898556052;Secretaria de Assistência Social;Próprio;;;;CRAS Centro;Carlos Mendes;Em uso
+20375;NVA1W13;Automóvel;Chevrolet Spin 1.8 LT;Monovolume;2020/2021;9BD3EHKMDSB4RZYD7;;43237870934;Secretaria de Assistência Social;Próprio;;;;CRAS Centro;Marcos Teixeira;Em uso
+20386;UWY0N20;Automóvel;Fiat Cronos 1.3 Drive;Sedã;2023/2024;9BD3CR06GGHMZT6V4;;76081947995;Secretaria de Assistência Social;Próprio;;;;CRAS Centro;Jorge Almeida;Em uso

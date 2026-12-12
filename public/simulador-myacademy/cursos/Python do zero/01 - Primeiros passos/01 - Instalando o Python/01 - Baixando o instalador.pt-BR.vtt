@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Nesta aula você vai instalar o Python no seu computador.
+
+2
+00:00:04.200 --> 00:00:08.200
+Python é uma linguagem simples de ler e muito usada em automação e dados.
+
+3
+00:00:08.400 --> 00:00:12.400
+Baixe o instalador no site oficial, python.org.
+
+4
+00:00:12.600 --> 00:00:16.600
+Antes de instalar, marque a opção Add python.exe to PATH.
+
+5
+00:00:16.800 --> 00:00:20.800
+Depois é só clicar em Install Now e aguardar.

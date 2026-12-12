@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Os dados quase sempre estão em várias tabelas.
+
+2
+00:00:04.200 --> 00:00:08.200
+O JOIN junta as linhas que combinam pela condição do ON.
+
+3
+00:00:08.400 --> 00:00:12.400
+Aqui ligamos cada pedido ao nome do cliente.

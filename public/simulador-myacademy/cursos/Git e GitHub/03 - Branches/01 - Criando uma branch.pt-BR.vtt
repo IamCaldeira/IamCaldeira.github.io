@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Uma branch é uma linha de trabalho separada.
+
+2
+00:00:04.200 --> 00:00:08.200
+Você desenvolve nela sem mexer na main.
+
+3
+00:00:08.400 --> 00:00:12.400
+Quando terminar, volta para a main e faz o merge.

@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+O SELECT escolhe as colunas que você quer ver.
+
+2
+00:00:04.200 --> 00:00:08.200
+O FROM diz de qual tabela os dados vêm.
+
+3
+00:00:08.400 --> 00:00:12.400
+E o WHERE filtra só as linhas que interessam.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+As funções de agregação resumem várias linhas em um único valor.
+
+2
+00:00:04.200 --> 00:00:08.200
+Combinadas com GROUP BY, elas calculam um resumo por grupo.
+
+3
+00:00:08.400 --> 00:00:12.400
+Aqui contamos as vendas e somamos o total de cada categoria.
+
+4
+00:00:12.600 --> 00:00:16.600
+Cada linha do resultado é um grupo.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+O if testa uma condição e executa o bloco se ela for verdadeira.
+
+2
+00:00:04.200 --> 00:00:08.200
+O elif testa outra condição quando a primeira falha.
+
+3
+00:00:08.400 --> 00:00:12.400
+E o else cobre todos os outros casos.
+
+4
+00:00:12.600 --> 00:00:16.600
+Atenção à indentação: são quatro espaços.

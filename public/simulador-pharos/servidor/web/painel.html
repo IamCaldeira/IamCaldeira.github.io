@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharos · Levantamento da Frota</title>
+<link rel="stylesheet" href="/web/fa/css/all.min.css">
+<link rel="stylesheet" href="/web/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <img class="marca-pharos" src="/web/pharos-negativo.svg" alt="Pharos">
+  <span class="sep" aria-hidden="true"></span>
+  <div class="orgao"><img src="/web/brasao.png" alt="Brasão de Caldeira de Minas"><div><strong>Prefeitura Municipal de Caldeira de Minas</strong><span>Secretaria de Administração e Desenvolvimento Econômico</span><span>Departamento de Patrimônio</span></div></div>
+  <div class="dir">
+    <span><i class="fa-solid fa-user"></i> <span id="usuario"></span></span>
+    <button class="btn sec peq so-admin" id="bEnvios" title="Vistorias enviadas pelo aplicativo e conflitos para decidir"><i class="fa-solid fa-mobile-screen"></i> Envios do app</button>
+    <button class="btn sec peq so-admin" id="bSecretarias"><i class="fa-solid fa-building"></i> Secretarias</button>
+    <button class="btn sec peq so-admin" id="bAuditoria"><i class="fa-solid fa-clipboard-list"></i> Auditoria</button>
+    <button class="btn sec peq so-admin" id="bUsuarios"><i class="fa-solid fa-users-gear"></i> Usuários</button>
+    <button class="btn sec peq" id="bSenha"><i class="fa-solid fa-key"></i> Alterar senha</button>
+    <button class="btn sec peq" id="sair"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+  </div>
+</header>
+
+<main>
+  <div class="linha1">
+    <div>
+      <section class="cards" id="cards"></section>
+      <section class="caixa" id="progresso"></section>
+    </div>
+    <section class="caixa qr" id="qrbox">
+      <h3><i class="fa-solid fa-qrcode"></i> Conectar o aplicativo</h3>
+      <div id="qrimg"></div>
+      <div class="url" id="qrurl"></div>
+      <select id="qrip" style="display:none"></select>
+      <div class="leg" id="qraviso" style="justify-content:center"></div>
+      <button class="link" id="qrCertBtn"><i class="fa-solid fa-shield-halved"></i> Abrir o painel com HTTPS? Instalar certificado</button>
+      <div class="mini" id="qrCert" style="display:none"></div>
+    </section>
+  </div>
+
+  <div class="linha2">
+    <section class="caixa">
+      <h3><i class="fa-solid fa-building"></i> Andamento por secretaria</h3>
+      <div id="porsec"></div>
+    </section>
+    <section class="caixa">
+      <h3><i class="fa-solid fa-gauge-high"></i> Situação aparente (vistoriados)</h3>
+      <div class="sit" id="porsit"></div>
+      <h3 style="margin-top:18px"><i class="fa-solid fa-triangle-exclamation"></i> Pendências e divergências</h3>
+      <div id="pendencias" class="leg" style="font-size:13.5px;flex-direction:column;gap:6px"></div>
+    </section>
+  </div>
+
+  <section class="caixa">
+    <h3><i class="fa-solid fa-map-location-dot"></i> Mapa das vistorias
+      <button class="btn sec peq" id="bMapa" style="margin-left:10px"><i class="fa-solid fa-eye"></i> Mostrar mapa</button>
+      <span id="mapaConta" style="color:var(--cinza);font-weight:400;font-size:13px;margin-left:8px"></span></h3>
+    <div id="mapaBox" style="display:none">
+      <div class="mapa-wrap" id="mapa">
+        <div id="mapaTiles"></div><div class="pinos" id="mapaPinos"></div>
+        <div class="mapa-ctl"><button id="mMais" title="Aproximar">+</button><button id="mMenos" title="Afastar">−</button>
+          <button id="mAjusta" title="Ajustar a todos os pontos">⤢</button></div>
+        <div class="mapa-aviso" id="mapaAviso"><i class="fa-solid fa-wifi"></i> Sem internet no notebook: o fundo do mapa não carrega, mas os pontos continuam posicionados.</div>
+        <div class="mapa-attr">© OpenStreetMap</div>
+      </div>
+      <div class="mapa-leg">
+        <span><i style="background:var(--verde)"></i>Concluído</span><span><i style="background:#1e88e5"></i>Em andamento</span>
+        <span><i style="background:var(--verm)"></i>GPS impreciso (&gt; 50 m)</span>
+        <span>O mapa segue os filtros da tabela abaixo.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="caixa">
+    <h3><i class="fa-solid fa-list-check"></i> Veículos e máquinas <span id="contagem" style="color:var(--cinza);font-weight:400"></span></h3>
+    <div class="ferr">
+      <input type="text" id="busca" placeholder="Buscar por placa, patrimônio, modelo...">
+      <select id="fsec"><option value="">Todas as secretarias</option></select>
+      <div class="esp">
+        <button class="btn so-admin" id="bNovo"><i class="fa-solid fa-plus"></i> Novo veículo</button>
+        <button class="btn sec so-admin" id="bImp"><i class="fa-solid fa-file-import"></i> Importar planilha</button>
+        <a class="btn sec" href="/api/exportar.csv"><i class="fa-solid fa-file-export"></i> Exportar CSV</a>
+        <button class="btn verde" id="bRel"><i class="fa-solid fa-file-pdf"></i> Relatórios</button>
+        <button class="btn verm so-admin" id="bZerar" title="Apaga todos os veículos e fotos do banco"><i class="fa-solid fa-database"></i> Zerar banco</button>
+      </div>
+    </div>
+    <div class="tab-wrap">
+      <table>
+        <thead><tr><th>Identificação</th><th>Patrimônio</th><th>Tipo</th><th>Marca / Modelo</th><th>Chassi</th><th>Renavam</th><th>Secretaria</th>
+          <th>Status</th><th>Situação</th><th>Plotado</th><th>Etapas</th><th>Alertas</th><th>Vistoriador</th><th>PDF</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- janela genérica das telas novas -->
+<div class="modal" id="mGen"><div class="jan" id="gen"></div></div>
+<!-- detalhe -->
+<div class="modal" id="mDet"><div class="jan" id="det"></div></div>
+<!-- novo -->
+<div class="modal" id="mNovo"><div class="jan">
+  <h2><i class="fa-solid fa-plus"></i> Novo veículo / máquina
+    <button class="btn sec peq fechar" data-fechar><i class="fa-solid fa-xmark"></i> Fechar</button></h2>
+  <div class="grade" id="formNovo"></div>
+  <div class="erro" id="erroNovo"></div>
+  <div class="acoes"><button class="btn verde" id="salvarNovo"><i class="fa-solid fa-check"></i> Cadastrar</button></div>
+</div></div>
+<!-- importar -->
+<div class="modal" id="mImp"><div class="jan peq">
+  <h2><i class="fa-solid fa-file-import"></i> Importar planilha
+    <button class="btn sec peq fechar" data-fechar><i class="fa-solid fa-xmark"></i> Fechar</button></h2>
+  <p>Aceita <b>CSV</b> (separado por ; ou ,) e <b>Excel (.xlsx)</b>. A primeira linha deve ser o cabeçalho
+  (Placa, Patrimônio, Tipo, Marca/Modelo, Ano, Chassi, Renavam, Secretaria, Local, Responsável, Situação).
+  Veículos já existentes (mesma placa ou patrimônio) são atualizados, sem apagar as vistorias.</p>
+  <p><a href="/api/modelo.csv"><i class="fa-solid fa-download"></i> Baixar modelo de planilha</a></p>
+  <input type="file" id="arqImp" accept=".csv,.xlsx,.xlsm,.txt">
+  <div class="erro" id="resImp" style="color:#1d242b;margin-top:10px"></div>
+  <div class="acoes"><button class="btn" id="goImp"><i class="fa-solid fa-upload"></i> Importar</button></div>
+</div></div>
+<!-- relatórios -->
+<div class="modal" id="mRel"><div class="jan peq">
+  <h2><i class="fa-solid fa-file-pdf"></i> Relatórios
+    <button class="btn sec peq fechar" data-fechar><i class="fa-solid fa-xmark"></i> Fechar</button></h2>
+  <label>Secretaria (para os relatórios por secretaria)</label>
+  <select id="relSec"></select>
+  <div class="rel-grid">
+    <button class="btn verde" data-rel="geral"><i class="fa-solid fa-building-columns"></i> Relatório geral da frota</button>
+    <button class="btn verde" data-rel="sec"><i class="fa-solid fa-building"></i> Relatório da secretaria</button>
+    <button class="btn" data-rel="pend-todas"><i class="fa-solid fa-list-check"></i> Pendências de todas as secretarias</button>
+    <button class="btn" data-rel="pend-sec"><i class="fa-solid fa-clipboard-list"></i> Pendências da secretaria</button>
+  </div>
+  <div id="relRes" style="min-height:22px;font-size:14px"></div>
+  <hr style="border:0;border-top:1px solid var(--borda);margin:14px 0">
+  <b><i class="fa-solid fa-shield-halved"></i> Verificar autenticidade de um relatório</b>
+  <div class="grade" style="margin-top:6px">
+    <div><label>Nº de controle</label><input type="text" id="vrN" placeholder="2026/00012"></div>
+    <div><label>Código</label><input type="text" id="vrC" placeholder="1A2B3-C4D5E"></div>
+  </div>
+  <div class="acoes"><button class="btn sec" id="vrGo"><i class="fa-solid fa-magnifying-glass"></i> Verificar</button></div>
+</div></div>
+
+
+<script src="/web/comum.js"></script>
+<script src="/web/painel-extra.js"></script>
+<script>
+let cfg = null, filtro = 'todos', busca = '', fsec = '', usuario = null, ultimaLista = [], resumoAtual = null;
+const admin = () => usuario && usuario.perfil === 'admin';
+const CARDS = [
+  ['todos', 'Total de veículos', 'fa-truck-pickup', '#0b3d6b', 'total'],
+  ['concluido', 'Concluídos', 'fa-clipboard-check', '#2e7d32', 'concluido'],
+  ['em_andamento', 'Em andamento', 'fa-spinner', '#1e88e5', 'em_andamento'],
+  ['pendente', 'Pendentes', 'fa-hourglass-half', '#f9a825', 'pendente'],
+  ['nao_localizado', 'Não localizados', 'fa-circle-question', '#c62828', 'nao_localizado'],
+  ['campo', 'Cadastrados em campo', 'fa-circle-plus', '#6a1b9a', 'campo'],
+  ['avarias', 'Com avarias', 'fa-car-burst', '#8d6e63', 'avarias'],
+  ['itens', 'Itens de segurança ausentes', 'fa-screwdriver-wrench', '#00838f', 'itens'],
+  ['puladas', 'Fotos puladas', 'fa-forward', '#e65100', 'puladas'],
+  ['gps', 'Sem GPS / impreciso', 'fa-location-crosshairs', '#455a64', 'gps'],
+  ['pendencia_grave', 'Pendência grave', 'fa-triangle-exclamation', '#b71c1c', 'pendencia_grave'],
+  ['hodometro', 'Hodômetro suspeito', 'fa-gauge-high', '#6d4c41', 'hodometro'],
+  ['devolvida', 'Devolvidas p/ complemento', 'fa-rotate-left', '#ad1457', 'devolvida'],
+];
+const CAMPOS = [
+  ['patrimonio', 'Nº de patrimônio'], ['placa', 'Placa'], ['tipo', 'Tipo', 'tipos'],
+  ['ano', 'Ano'], ['marca_modelo', 'Marca / Modelo', null, true], ['chassi', 'Chassi / Nº de série'],
+  ['renavam', 'Renavam'], ['secretaria', 'Secretaria', null, true],
+  ['local_cadastro', 'Local cadastrado'], ['responsavel', 'Responsável / Motorista'],
+  ['situacao_cadastro', 'Situação no cadastro'],
+];
+const modalAberto = () => $$('.modal.aberto').length > 0;
+const fechar = () => { $$('.modal').forEach(m => m.classList.remove('aberto')); carregar(); };
+$$('[data-fechar]').forEach(b => b.onclick = fechar);
+$$('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) fechar(); }));
+function tratar(e) { if (e.sessao) { location.reload(); return; } alert(e.message); }
+
+iniciarSessao(async eu => {
+  usuario = eu;
+  $('#usuario').innerHTML = `${esc(eu.nome)} (Mat. ${esc(eu.matricula)}) <span class="tag-perfil">${esc(nomePerfil(eu.perfil))}${eu.secretaria ? ' · ' + esc(eu.secretaria) : ''}</span>`;
+  await montarQR();
+  await carregar();
+  setInterval(() => { if (!modalAberto()) carregar().catch(() => {}); }, 8000);
+  setInterval(() => montarQR().catch(() => {}), 30000);
+});
+$('#sair').onclick = sairDoSistema;
+$('#bSenha').onclick = abrirAlterarSenha;
+
+/* ---------- QR code ---------- */
+async function montarQR() {
+  cfg = await api('/api/config');
+  const sel = $('#qrip');
+  sel.style.display = 'none';
+  const u = cfg.urls[0];
+  // o QR de pareamento leva todos os endereços do computador e a impressão digital do certificado do app
+  let pare = null;
+  if (admin() && cfg.app_ativo) { try { pare = (await api('/api/app/pareamento')).texto; } catch (e) { pare = null; } }
+  $('#qrurl').textContent = pare ? 'No aplicativo: Conectar ao servidor, e ler este QR Code' : (u ? u.painel : '');
+  $('#qrimg').innerHTML = pare ? `<img alt="QR Code de pareamento" src="/qr.svg?texto=${encodeURIComponent(pare)}">`
+    : `<div class="leg">${admin() ? 'Certificado do aplicativo não preparado. Rode instalar.bat e abra o sistema de novo.' : 'O QR Code de pareamento é do administrador.'}</div>`;
+  $('#qraviso').innerHTML = cfg.app_ativo
+    ? '<span><i class="fa-solid fa-lock"></i> Conexão do aplicativo protegida (HTTPS).</span>'
+    : '<span style="color:#c62828"><i class="fa-solid fa-triangle-exclamation"></i> HTTPS do aplicativo desativado.</span>';
+  $('#qrCertBtn').style.display = cfg.https_ativo ? 'inline' : 'none';
+  $('#qrCert').innerHTML = u ? `<div>Para abrir o painel em outro computador com HTTPS, instale o certificado:</div><img alt="QR do certificado" src="/qr.svg?url=${encodeURIComponent(u.certificado)}"><div class="url">${esc(u.certificado)}</div>` : '';
+}
+$('#qrCertBtn').onclick = () => { const b = $('#qrCert'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+
+/* ---------- dashboard ---------- */
+async function carregar() {
+  const qs = new URLSearchParams({q: busca, filtro, secretaria: fsec});
+  try {
+    const [r, l] = await Promise.all([api('/api/resumo'), api('/api/veiculos?' + qs)]);
+    resumoAtual = r; renderResumo(r); renderTabela(l.veiculos);
+  } catch (e) { if (e.sessao) location.reload(); }
+}
+function renderResumo(r) {
+  $('#cards').innerHTML = CARDS.map(([f, t, ic, cor, k]) => `
+    <div class="card ${filtro === f ? 'ativo' : ''}" data-f="${f}">
+      <div class="ic" style="background:${cor}"><i class="fa-solid ${ic}"></i></div>
+      <div><div class="n">${r[k]}</div><div class="t">${t}</div></div></div>`).join('');
+  $$('#cards .card').forEach(c => c.onclick = () => { filtro = c.dataset.f; carregar(); });
+  const pc = r.total ? r.concluido / r.total * 100 : 0, pa = r.total ? r.em_andamento / r.total * 100 : 0;
+  $('#progresso').innerHTML = `<h3><i class="fa-solid fa-chart-simple"></i> Progresso geral: ${pc.toFixed(0)}% concluído</h3>
+    <div class="prog"><div class="p-c" style="width:${pc}%"></div><div class="p-a" style="width:${pa}%"></div></div>
+    <div class="leg"><span><i class="fa-solid fa-square" style="color:var(--verde)"></i> Concluídos ${r.concluido}</span>
+      <span><i class="fa-solid fa-square" style="color:#1e88e5"></i> Em andamento ${r.em_andamento}</span>
+      <span><i class="fa-solid fa-square" style="color:#cfd6de"></i> Pendentes ${r.pendente}</span>
+      <span><i class="fa-solid fa-camera"></i> ${r.total_fotos} fotos registradas</span></div>`;
+  $('#porsec').innerHTML = r.por_secretaria.length ? r.por_secretaria.map(s => {
+    const c = s.concluido / s.total * 100, a = s.em_andamento / s.total * 100;
+    return `<div class="barra-sec" data-s="${esc(s.nome)}" title="${esc(s.nome)}">
+      <div class="nome">${esc(s.nome)}</div>
+      <div class="prog"><div class="p-c" style="width:${c}%"></div><div class="p-a" style="width:${a}%"></div></div>
+      <div>${s.concluido}/${s.total}</div></div>`;
+  }).join('') : '<div class="vazio">Importe a planilha da frota para começar.</div>';
+  $$('#porsec .barra-sec').forEach(b => b.onclick = () => { fsec = b.dataset.s; $('#fsec').value = fsec; carregar(); });
+  const sel = $('#fsec'), nomes = r.por_secretaria.map(s => s.nome);
+  if (sel.dataset.n !== nomes.join('|')) {
+    sel.innerHTML = '<option value="">Todas as secretarias</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join('');
+    sel.dataset.n = nomes.join('|'); sel.value = fsec;
+  }
+  const ic = {'Em uso': 'fa-road', 'Parado': 'fa-circle-pause', 'Em oficina': 'fa-wrench',
+              'Inservível / sucata': 'fa-ban', 'Não localizado': 'fa-circle-question'};
+  $('#porsit').innerHTML = r.por_situacao.map(s => `<span><i class="fa-solid ${ic[s.nome] || 'fa-circle'}"></i> ${esc(s.nome)}: <b>${s.n}</b></span>`).join('')
+    + `<span><i class="fa-solid fa-palette"></i> Plotados: <b>${r.plotado_sim}</b> · Não plotados: <b>${r.plotado_nao}</b></span>`
+    + `<span><i class="fa-solid fa-truck"></i> Veículos: <b>${r.veiculos}</b> · Máquinas: <b>${r.maquinas}</b></span>`;
+  const pend = [];
+  if (r.pendente) pend.push(`<span><i class="fa-solid fa-hourglass-half a-puladas"></i> ${r.pendente} veículo(s) ainda sem vistoria</span>`);
+  if (r.nao_localizado) pend.push(`<span><i class="fa-solid fa-circle-question a-nao_localizado"></i> ${r.nao_localizado} não localizado(s)</span>`);
+  if (r.campo) pend.push(`<span><i class="fa-solid fa-circle-plus a-campo"></i> ${r.campo} veículo(s) fora da lista do patrimônio</span>`);
+  if (r.itens) pend.push(`<span><i class="fa-solid fa-screwdriver-wrench" style="color:#00838f"></i> ${r.itens} sem algum item de segurança</span>`);
+  if (r.placa_ilegivel) pend.push(`<span><i class="fa-solid fa-eye-slash a-sem_gps"></i> ${r.placa_ilegivel} com placa ilegível</span>`);
+  if (r.sem_placa_patr) pend.push(`<span><i class="fa-solid fa-tag a-sem_gps"></i> ${r.sem_placa_patr} máquina(s) sem placa patrimonial colada</span>`);
+  if (r.parabrisa) pend.push(`<span><i class="fa-solid fa-window-maximize a-sem_gps"></i> ${r.parabrisa} com para-brisa quebrado</span>`);
+  if (r.farois) pend.push(`<span><i class="fa-solid fa-lightbulb a-sem_gps"></i> ${r.farois} com faróis/lanternas com defeito</span>`);
+  if (r.puladas) pend.push(`<span><i class="fa-solid fa-forward a-puladas"></i> ${r.puladas} com fotos puladas</span>`);
+  if (r.gps) pend.push(`<span><i class="fa-solid fa-location-crosshairs a-sem_gps"></i> ${r.gps} sem GPS ou com GPS impreciso</span>`);
+  $('#pendencias').innerHTML = pend.join('') || '<span><i class="fa-solid fa-circle-check" style="color:var(--verde)"></i> Nenhuma pendência no momento.</span>';
+}
+function renderTabela(vs) {
+  ultimaLista = vs; Mapa.atualizar(vs);
+  $('#contagem').textContent = `(${vs.length})`;
+  $('#tbody').innerHTML = vs.length ? vs.map(v => `<tr data-id="${v.id}">
+    <td><b>${esc(v.chave)}</b></td><td>${esc(v.patrimonio)}</td><td>${esc(v.tipo)}</td>
+    <td>${esc(v.marca_modelo)}</td><td>${esc(v.chassi)}</td><td>${esc(v.renavam)}</td><td>${esc(v.secretaria)}</td><td>${badge(v.status)}</td>
+    <td>${esc(v.situacao)}</td><td>${esc(v.plotado)}</td><td>${v.status === 'pendente' ? '' : v.etapas_feitas + '/' + v.etapas_total + ' · ' + v.n_fotos + ' fotos'}</td>
+    <td>${icones(v.alertas)}</td><td>${esc(v.vistoriador_nome)}</td>
+    <td>${v.pdf ? `<a href="/relatorios/${v.chave}_relatorio.pdf" target="_blank" onclick="event.stopPropagation()"><i class="fa-solid fa-file-pdf" style="color:#c62828"></i></a>` : ''}</td></tr>`).join('')
+    : '<tr><td colspan="14" class="vazio">Nenhum veículo encontrado.</td></tr>';
+  $$('#tbody tr[data-id]').forEach(tr => tr.onclick = () => abrirDetalhe(+tr.dataset.id));
+}
+let deb; $('#busca').oninput = e => { clearTimeout(deb); deb = setTimeout(() => { busca = e.target.value; carregar(); }, 250); };
+$('#fsec').onchange = e => { fsec = e.target.value; carregar(); };
+
+/* ---------- mapa (mapa-base OpenStreetMap; os pontos aparecem mesmo sem internet) ---------- */
+const Mapa = (() => {
+  const T = 256; let z = 14, c = {lat: -19.50, lon: -43.00}, pts = [], aberto = false, erros = 0, tiles = new Map(), pop = null, ajustado = false;
+  const el = $('#mapa'), tl = $('#mapaTiles'), pn = $('#mapaPinos');
+  const proj = (lat, lon, zz = z) => { const n = T * 2 ** zz, s = Math.sin(lat * Math.PI / 180); return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; };
+  const unproj = (x, y, zz = z) => { const n = T * 2 ** zz; return {lon: x / n * 360 - 180, lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI}; };
+  function fecharPop() { if (pop) { pop.remove(); pop = null; } }
+  function desenhar() {
+    if (!aberto) return;
+    const W = el.clientWidth, H = el.clientHeight, [cx, cy] = proj(c.lat, c.lon), ox = cx - W / 2, oy = cy - H / 2, n = 2 ** z;
+    const vis = new Set();
+    for (let x = Math.floor(ox / T); x <= Math.floor((ox + W) / T); x++)
+      for (let y = Math.max(0, Math.floor(oy / T)); y <= Math.min(n - 1, Math.floor((oy + H) / T)); y++) {
+        const xw = ((x % n) + n) % n, k = `${z}/${xw}/${y}/${x}`; vis.add(k);
+        let im = tiles.get(k);
+        if (!im) {
+          im = new Image(); im.className = 'tile'; im.draggable = false;
+          im.onerror = () => { erros++; im.style.display = 'none'; if (erros >= 2) $('#mapaAviso').style.display = 'block'; };
+          im.onload = () => { erros = 0; $('#mapaAviso').style.display = 'none'; };
+          im.src = `https://tile.openstreetmap.org/${z}/${xw}/${y}.png`; tl.appendChild(im); tiles.set(k, im);
+        }
+        im.style.left = (x * T - ox) + 'px'; im.style.top = (y * T - oy) + 'px';
+      }
+    for (const [k, im] of tiles) if (!vis.has(k)) { im.remove(); tiles.delete(k); }
+    pn.innerHTML = '';
+    pts.forEach(p => {
+      const [px, py] = proj(p.lat, p.lon), m = document.createElement('div');
+      m.className = 'pino ' + p.cls; m.style.left = (px - ox) + 'px'; m.style.top = (py - oy) + 'px'; m.title = p.chave;
+      m.onpointerdown = ev => ev.stopPropagation();
+      m.onclick = ev => { ev.stopPropagation(); popup(p, px - ox, py - oy); };
+      pn.appendChild(m);
+    });
+  }
+  function popup(p, x, y) {
+    fecharPop(); pop = document.createElement('div'); pop.className = 'mapa-pop'; pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    pop.onpointerdown = ev => ev.stopPropagation();
+    pop.innerHTML = `<b>${esc(p.chave)}</b> ${badge(p.status)}<br>${esc(p.modelo)}<br><small>${esc(p.sec)}<br>${p.vist ? esc(p.vist) + ' · ' : ''}precisão ±${Math.round(p.acc || 0)} m</small>
+      <div style="margin-top:6px"><button class="btn peq" id="pAbrir">Abrir ficha</button> <a class="btn peq sec" target="_blank" href="${mapaLink(p.lat, p.lon)}">Google Maps</a></div>`;
+    el.appendChild(pop); $('#pAbrir').onclick = () => { fecharPop(); abrirDetalhe(p.id); };
+  }
+  function ajustar() {
+    fecharPop();
+    if (!pts.length) { z = 13; c = {lat: -19.50, lon: -43.00}; return desenhar(); }
+    const la = pts.map(p => p.lat), lo = pts.map(p => p.lon);
+    c = {lat: (Math.min(...la) + Math.max(...la)) / 2, lon: (Math.min(...lo) + Math.max(...lo)) / 2};
+    const W = el.clientWidth - 80, H = el.clientHeight - 80;
+    for (z = 18; z > 3; z--) {
+      const a = proj(Math.max(...la), Math.min(...lo)), b = proj(Math.min(...la), Math.max(...lo));
+      if (b[0] - a[0] <= W && b[1] - a[1] <= H) break;
+    }
+    desenhar();
+  }
+  let drag = null;
+  el.onpointerdown = e => { drag = {x: e.clientX, y: e.clientY, p: proj(c.lat, c.lon)}; el.setPointerCapture(e.pointerId); fecharPop(); };
+  el.onpointermove = e => { if (!drag) return; c = unproj(drag.p[0] - (e.clientX - drag.x), drag.p[1] - (e.clientY - drag.y)); desenhar(); };
+  el.onpointerup = el.onpointercancel = () => { drag = null; };
+  el.onwheel = e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1); };
+  const zoom = d => { z = Math.min(19, Math.max(3, z + d)); fecharPop(); desenhar(); };
+  $('#mMais').onclick = () => zoom(1); $('#mMenos').onclick = () => zoom(-1); $('#mAjusta').onclick = ajustar;
+  $('#bMapa').onclick = () => {
+    aberto = !aberto; $('#mapaBox').style.display = aberto ? 'block' : 'none';
+    $('#bMapa').innerHTML = aberto ? '<i class="fa-solid fa-eye-slash"></i> Ocultar mapa' : '<i class="fa-solid fa-eye"></i> Mostrar mapa';
+    if (aberto) { if (!ajustado) { ajustado = true; ajustar(); } else desenhar(); }
+  };
+  window.addEventListener('resize', desenhar);
+  return {
+    atualizar(vs) {
+      pts = vs.filter(v => v.lat != null && v.lon != null).map(v => ({
+        id: v.id, chave: v.chave, lat: v.lat, lon: v.lon, acc: v.acc, status: v.status, modelo: v.marca_modelo || '', sec: v.secretaria || '',
+        vist: v.vistoriador_nome || '', cls: (v.acc != null && v.acc > 50) ? 'r' : (v.status === 'concluido' ? 'c' : 'a')}));
+      $('#mapaConta').textContent = `${pts.length} ponto(s) com GPS` + (vs.length - pts.length > 0 ? ` · ${vs.length - pts.length} sem GPS (não aparecem)` : '');
+      if (aberto && !ajustado) { ajustado = true; ajustar(); } else desenhar();
+    }
+  };
+})();
+
+/* ---------- detalhe do veículo ---------- */
+function campoHtml([k, rot, lista, larg], valor) {
+  const dl = lista === 'tipos' ? `list="dl-tipos"` : '';
+  return `<div class="${larg ? 'larg' : ''}"><label>${rot}</label><input type="text" data-k="${k}" ${dl} value="${esc(valor)}"></div>`;
+}
+async function abrirDetalhe(id) {
+  try { const j = await api('/api/veiculos/' + id); renderDetalhe(j.veiculo); $('#mDet').classList.add('aberto'); }
+  catch (e) { tratar(e); }
+}
+function renderDetalhe(v) {
+  const sit = ['', ...cfg.situacoes].map(s => `<option ${s === (v.situacao || '') ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  const gps = v.lat != null ? `${v.lat.toFixed(6)}, ${v.lon.toFixed(6)} ${v.acc != null ? '(±' + Math.round(v.acc) + ' m)' : ''}
+      <a href="${mapaLink(v.lat, v.lon)}" target="_blank"><i class="fa-solid fa-map-location-dot"></i> mapa</a>` : '<i>sem registro</i>';
+  const etapas = v.etapas.map(e => `<span class="${e.status}">${esc(e.titulo)}${e.n ? ' (' + e.n + ')' : ''}${e.status === 'pulada' ? ' · pulada' : ''}${e.status === 'sem_avarias' ? ' · sem avarias' : ''}</span>`).join('');
+  const io = v.itens_obj || {};
+  const itens = `<div class="itens painel">${cfg.itens.map(i => `<label><input type="checkbox" data-item="${i.id}" ${io[i.id] ? 'checked' : ''}> ${esc(i.titulo)}</label>`).join('')}
+    <label class="na"><input type="checkbox" data-item="na" ${io.na ? 'checked' : ''}> Não se aplica</label></div>
+    ${v.itens_obj ? '' : '<div class="leg">Itens ainda não verificados.</div>'}`;
+  const fotos = v.fotos.map(f => {
+    const e = v.etapas.find(x => x.id === f.etapa);
+    return `<figure><a href="${f.url}" target="_blank"><img loading="lazy" src="${f.url}?w=420" alt=""></a>
+      <figcaption><b>${esc(e ? e.titulo : f.etapa)}</b>${f.seq > 1 ? ' #' + f.seq : ''}
+      <input type="text" data-foto="${f.id}" placeholder="Legenda (opcional)" value="${esc(f.legenda)}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <span>${f.lat != null ? '<i class="fa-solid fa-location-dot" title="' + f.lat.toFixed(5) + ', ' + f.lon.toFixed(5) + '"></i>' : ''} ${fmtData(f.criado_em).slice(-5)}</span>
+        <button class="btn verm peq" data-apagar="${f.id}" title="Apagar foto"><i class="fa-solid fa-trash"></i></button></div>
+      </figcaption></figure>`;
+  }).join('');
+  $('#det').innerHTML = `
+    <h2><i class="fa-solid fa-truck-pickup"></i> ${esc(v.chave)} ${badge(v.status)} ${icones(v.alertas)}
+      <button class="btn sec peq fechar" data-fechar><i class="fa-solid fa-xmark"></i> Fechar</button></h2>
+    <datalist id="dl-tipos">${cfg.tipos.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
+    <h3 style="color:var(--azul)"><i class="fa-solid fa-id-card"></i> Cadastro patrimonial</h3>
+    <div class="grade">${CAMPOS.map(c => campoHtml(c, v[c[0]])).join('')}</div>
+    <h3 style="color:var(--azul);margin-top:18px"><i class="fa-solid fa-clipboard-check"></i> Vistoria</h3>
+    <div class="grade">
+      <div><label>Situação aparente</label><select data-k="situacao">${sit}</select></div>
+      <div><label>Plotado</label><select data-k="plotado">${['', 'Sim', 'Não'].map(s => `<option ${s === (v.plotado || '') ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div><label>Placa legível</label><select data-k="placa_legivel">${['', 'Sim', 'Não'].map(s => `<option ${s === (v.placa_legivel || '') ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div><label>Categoria</label><select data-k="categoria">${['', 'Veículo', 'Máquina'].map(s => `<option ${s === (v.categoria || '') ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div id="boxPatr"><label>Placa patrimonial colada</label><select data-k="placa_patrimonial">${['', 'Sim', 'Não'].map(s => `<option ${s === (v.placa_patrimonial || '') ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div><label>Para-brisa quebrado</label><select data-k="parabrisa_quebrado">${['', 'Sim', 'Não'].map(s => `<option ${s === (v.parabrisa_quebrado || '') ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div><label>Faróis/lanternas funcionando</label><select data-k="farois_funcionando">${['', 'Sim', 'Não'].map(s => `<option ${s === (v.farois_funcionando || '') ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div class="larg" id="boxFarois"><label>Problema nos faróis/lanternas</label><input type="text" data-k="farois_problema" value="${esc(v.farois_problema)}"></div>
+      <div><label>Odômetro / Horímetro</label><input type="text" data-k="odometro" value="${esc(v.odometro)}"></div>
+      <div class="larg"><label>Local verificado</label><input type="text" data-k="local_visto" value="${esc(v.local_visto)}"></div>
+      <div class="larg"><label>Onde o veículo é utilizado</label><input type="text" data-k="uso_local" value="${esc(v.uso_local)}"></div>
+      <div class="larg"><label>Nome do motorista / operador</label><input type="text" data-k="motorista" value="${esc(v.motorista)}"></div>
+      <div class="larg"><label>Itens de segurança</label>${itens}</div>
+      <div class="larg"><label>Observações</label><textarea data-k="obs" rows="2">${esc(v.obs)}</textarea></div>
+    </div>
+    <div style="margin-top:10px;font-size:13.5px;color:var(--cinza)">
+      <i class="fa-solid fa-user"></i> Vistoriador: <b>${esc(v.vistoriador_nome) || '—'}</b> ${v.vistoriador_matricula ? '(Mat. ' + esc(v.vistoriador_matricula) + ')' : ''}
+      · <i class="fa-regular fa-clock"></i> ${fmtData(v.inicio) || '—'} → ${fmtData(v.fim) || '—'}<br>
+      <i class="fa-solid fa-location-dot"></i> GPS: ${gps}
+      ${v.origem === 'campo' ? '<br><i class="fa-solid fa-circle-plus a-campo"></i> Cadastrado em campo (não constava na lista do patrimônio)' : ''}
+    </div>
+    <div class="etapas">${etapas}</div>
+    <h3 style="color:var(--azul)"><i class="fa-solid fa-camera"></i> Fotos (${v.n_fotos})</h3>
+    <div class="fotos">${fotos || '<div class="vazio" style="grid-column:1/-1">Nenhuma foto registrada.</div>'}</div>
+    <div id="detExtra"></div>
+    <div class="erro" id="erroDet"></div>
+    <div class="acoes">
+      <button class="btn verde so-admin" id="dSalvar"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
+      <button class="btn" id="dPdf"><i class="fa-solid fa-file-pdf"></i> Gerar relatório PDF</button>
+      ${v.pdf ? `<a class="btn sec" target="_blank" href="/relatorios/${v.chave}_relatorio.pdf"><i class="fa-solid fa-eye"></i> Abrir PDF atual</a>` : ''}
+      <span style="margin-left:auto"></span>
+      <button class="btn sec so-admin" id="dReiniciar"><i class="fa-solid fa-rotate-left"></i> Reiniciar vistoria</button>
+      <button class="btn verm so-admin" id="dExcluir"><i class="fa-solid fa-trash"></i> Excluir veículo</button>
+    </div>`;
+  if (!admin()) $$('#det [data-k], #det [data-item]').forEach(el => el.disabled = true);
+  if (window.completarDetalhe) completarDetalhe(v);
+  const togF = () => { $('#boxFarois').style.display = $('#det [data-k=farois_funcionando]').value === 'Não' ? 'block' : 'none'; };
+  $('#det [data-k=farois_funcionando]').onchange = togF; togF();
+  const togP = () => { $('#boxPatr').style.visibility = $('#det [data-k=categoria]').value === 'Máquina' ? 'visible' : 'hidden'; };
+  $('#det [data-k=categoria]').onchange = togP; togP();
+  let itensTocados = false;
+  $$('#det [data-item]').forEach(cb => cb.onchange = () => { itensTocados = true; });
+  $$('#det [data-fechar]').forEach(b => b.onclick = fechar);
+  const id = v.id, erro = t => $('#erroDet').textContent = t || '';
+  $('#dSalvar').onclick = async () => {
+    const d = {}; $$('#det [data-k]').forEach(el => d[el.dataset.k] = el.value);
+    if (itensTocados) { d.itens = {}; $$('#det [data-item]').forEach(cb => d.itens[cb.dataset.item] = cb.checked); }
+    try { const j = await post(`/api/veiculos/${id}/salvar`, d); renderDetalhe(j.veiculo); } catch (e) { e.sessao ? tratar(e) : erro(e.message); }
+  };
+  $('#dPdf').onclick = async ev => {
+    const b = ev.currentTarget; b.disabled = true; b.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gerando...';
+    try { const j = await post(`/api/veiculos/${id}/pdf`); window.open(j.url, '_blank'); const r = await api('/api/veiculos/' + id); renderDetalhe(r.veiculo); }
+    catch (e) { b.disabled = false; b.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Gerar relatório PDF'; e.sessao ? tratar(e) : erro(e.message); }
+  };
+  $('#dReiniciar').onclick = async () => {
+    if (!confirm('Apagar TODAS as fotos e dados da vistoria deste veículo e voltar para "Pendente"?')) return;
+    try { const j = await post(`/api/veiculos/${id}/reiniciar`); renderDetalhe(j.veiculo); } catch (e) { tratar(e); }
+  };
+  $('#dExcluir').onclick = async () => {
+    if (!confirm(`Excluir ${v.chave} do sistema? (As fotos são movidas para dados/excluidos.)`)) return;
+    try { await post(`/api/veiculos/${id}/excluir`); fechar(); } catch (e) { tratar(e); }
+  };
+  $$('#det [data-apagar]').forEach(b => b.onclick = async () => {
+    if (!confirm('Apagar esta foto?')) return;
+    try { const j = await post(`/api/foto/${b.dataset.apagar}/apagar`); renderDetalhe(j.veiculo); } catch (e) { tratar(e); }
+  });
+  $$('#det [data-foto]').forEach(inp => inp.onchange = async () => {
+    try { await post(`/api/foto/${inp.dataset.foto}/legenda`, {legenda: inp.value}); } catch (e) { tratar(e); }
+  });
+}
+
+/* ---------- novo veículo ---------- */
+$('#bNovo').onclick = () => {
+  $('#formNovo').innerHTML = `<datalist id="dl-tipos">${cfg.tipos.map(t => `<option value="${esc(t)}">`).join('')}</datalist>` +
+    CAMPOS.filter(c => c[0] !== 'situacao_cadastro').map(c => campoHtml(c, '')).join('');
+  $('#erroNovo').textContent = ''; $('#mNovo').classList.add('aberto');
+};
+$('#salvarNovo').onclick = async () => {
+  const d = {origem: 'painel'}; $$('#formNovo [data-k]').forEach(el => d[el.dataset.k] = el.value);
+  try { await post('/api/veiculos', d); fechar(); } catch (e) { e.sessao ? tratar(e) : $('#erroNovo').textContent = e.message; }
+};
+
+/* ---------- importar ---------- */
+$('#bImp').onclick = () => { $('#resImp').textContent = ''; $('#arqImp').value = ''; $('#mImp').classList.add('aberto'); };
+$('#goImp').onclick = async () => {
+  const f = $('#arqImp').files[0]; if (!f) { $('#resImp').textContent = 'Escolha um arquivo.'; return; }
+  $('#resImp').textContent = 'Importando...';
+  try {
+    const j = await api('/api/importar?nome=' + encodeURIComponent(f.name), {method: 'POST', body: f});
+    const rec = Object.entries(j.reconhecidas).map(([c, k]) => `${esc(c)} → ${esc(k)}`).join(' · ');
+    $('#resImp').innerHTML = `<b>${j.inseridos}</b> veículo(s) novo(s), <b>${j.atualizados}</b> atualizado(s)<br>
+      Com chassi: <b>${j.com_chassi}</b> · Com renavam: <b>${j.com_renavam}</b><br>
+      <small style="color:#5f6b76">Colunas reconhecidas: ${rec}</small>` +
+      (j.ignoradas.length ? `<br><span style="color:#e65100">Colunas ignoradas (nome não reconhecido): ${j.ignoradas.map(esc).join(', ')}</span>` : '') +
+      (j.n_erros ? `<br><span style="color:#c62828">${j.n_erros} linha(s) ignorada(s):<br>${j.erros.map(esc).join('<br>')}</span>` : '');
+    carregar();
+  } catch (e) { $('#resImp').innerHTML = `<span style="color:#c62828">${esc(e.message)}</span>`; }
+};
+
+/* ---------- zerar banco ---------- */
+$('#bZerar').onclick = async () => {
+  if (!confirm('ATENÇÃO: isto apaga TODOS os veículos, vistorias e fotos do sistema.\n\nUma cópia do banco e das fotos fica guardada na pasta "dados". Continuar?')) return;
+  const t = prompt('Para confirmar, digite ZERAR (em maiúsculas):');
+  if (t !== 'ZERAR') { if (t !== null) alert('Confirmação incorreta. Nada foi apagado.'); return; }
+  try {
+    const j = await post('/api/zerar_banco', {confirmacao: t});
+    alert(`Banco zerado (${j.apagados} veículo(s) removido(s)).\nCópia de segurança: ${j.copia}`);
+    filtro = 'todos'; fsec = ''; busca = ''; $('#busca').value = ''; carregar();
+  } catch (e) { tratar(e); }
+};
+
+/* ---------- relatórios ---------- */
+$('#bRel').onclick = () => {
+  const nomes = resumoAtual ? resumoAtual.por_secretaria.map(s => s.nome) : [];
+  $('#relSec').innerHTML = nomes.map(n => `<option ${n === fsec ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  $('#relRes').textContent = ''; $('#mRel').classList.add('aberto');
+};
+$$('[data-rel]').forEach(b => b.onclick = async () => {
+  const k = b.dataset.rel, sec = $('#relSec').value;
+  if ((k === 'sec' || k === 'pend-sec') && !sec) { $('#relRes').textContent = 'Escolha uma secretaria.'; return; }
+  const rota = {geral: '/api/relatorio_geral', sec: '/api/relatorio_secretaria', 'pend-todas': '/api/relatorio_pendencias', 'pend-sec': '/api/relatorio_pendencias'}[k];
+  const dados = (k === 'sec' || k === 'pend-sec') ? {secretaria: sec} : {};
+  const txt0 = b.innerHTML; b.disabled = true; b.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gerando...'; $('#relRes').textContent = '';
+  try {
+    const j = await post(rota, dados);
+    $('#relRes').innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--verde)"></i> Gerado: <a href="${j.url}" target="_blank">abrir PDF</a> · nº <b>${esc(j.numero)}</b> · código <b>${esc(j.codigo)}</b>`;
+    window.open(j.url, '_blank');
+  } catch (e) { $('#relRes').innerHTML = `<span style="color:#c62828">${esc(e.message)}</span>`; }
+  b.disabled = false; b.innerHTML = txt0;
+});
+$('#vrGo').onclick = () => window.open(`/verificar?n=${encodeURIComponent($('#vrN').value.trim())}&c=${encodeURIComponent($('#vrC').value.trim())}`, '_blank');
+
+/* usuários, secretarias, envios e auditoria: web/painel-extra.js */
+</script>
+</body>
+</html>
