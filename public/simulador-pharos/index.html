@@ -22,9 +22,10 @@
       .topo { display: flex; align-items: center; gap: 14px; padding: 10px 20px; background: var(--marinho); color: #fff; border-bottom: 3px solid var(--ambar); }
       .marca img { height: 30px; display: block; }
       .topo .sub { color: #9fb0c9; font-size: 13px; }
-      .topo nav { margin-left: auto; display: flex; gap: 8px; }
-      .topo nav a, .topo nav button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px; border: 1px solid #23395c; background: #102849; color: #e6edf7; text-decoration: none; font-size: 13px; font-weight: 600; }
-      .topo nav a:hover, .topo nav button:hover { border-color: var(--ambar); }
+      .topo nav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+      .topo a.link, .topo button { display: inline-flex; flex: none; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: transparent; color: #dbe5f5; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+      .topo a.link:hover, .topo button:hover { background: rgba(255,255,255,.08); }
+      .topo .rotulo { display: inline; margin: 0; font-size: inherit; }
 
       /* ---------- roteiro + guia ---------- */
       .roteiro { display: flex; align-items: center; gap: 14px; padding: 8px 20px; background: #fff; border-bottom: 1px solid var(--linha); font-size: 13px; color: var(--suave); }
@@ -125,11 +126,15 @@
         .terminal, .chip-terminal { display: none; }
         .alternar { display: inline-flex; }
         .topo .sub, .guia-titulo, .guia-barra, .roteiro .credito { display: none; }
-        .topo nav .rotulo { display: none; }
         .roteiro { padding: 8px 12px; flex-wrap: wrap; }
         .guia { margin-left: 0; flex-wrap: wrap; gap: 8px; }
         .balao { left: 12px !important; right: 12px; width: auto; top: auto !important; bottom: 12px; }
         .balao::before { display: none; }
+      }
+      @media (max-width: 899px) {
+        .topo { padding: 10px 14px; gap: 10px; }
+        .topo nav { gap: 6px; }
+        .topo a.link .rotulo, .topo button .rotulo { display: none; }
       }
     </style>
     <script>
@@ -149,8 +154,8 @@
       <span class="marca"><img src="servidor/web/pharos-negativo.svg" alt="Pharos" /></span>
       <span class="sub">Simulador · servidor, painel e aplicativo de verdade, rodando no seu navegador</span>
       <nav>
-        <a href="../" aria-label="Voltar ao portfólio"><i class="fa-solid fa-arrow-left"></i><span class="rotulo"> Portfólio</span></a>
-        <a href="https://github.com/IamCaldeira/Pharos" target="_blank" rel="noopener" aria-label="Código no GitHub"><span class="rotulo">Código no GitHub </span><i class="fa-solid fa-code"></i></a>
+        <a class="link" href="../" aria-label="Voltar ao portfólio"><i class="fa-solid fa-arrow-left"></i><span class="rotulo"> Portfólio</span></a>
+        <a class="link" href="https://github.com/IamCaldeira/Pharos" target="_blank" rel="noopener" aria-label="Código no GitHub"><span class="rotulo">Código no GitHub </span><i class="fa-solid fa-code"></i></a>
         <button type="button" id="recomecar" aria-label="Recomeçar a demonstração"><i class="fa-solid fa-rotate-left"></i><span class="rotulo"> Recomeçar</span></button>
       </nav>
     </header>

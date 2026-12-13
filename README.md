@@ -22,7 +22,7 @@ Meu interesse pela tecnologia está diretamente relacionado à possibilidade de 
 
 Tenho interesse em compreender como os sistemas são construídos, como os dados circulam e como diferentes tecnologias podem trabalhar juntas para resolver problemas. Busco desenvolver uma base sólida em programação, engenharia de software, infraestrutura e arquitetura de sistemas.
 
-| | |
+| Dado | Informação |
 |---|---|
 | **Curso** | Ciência da Computação |
 | **Instituição** | Rede de Ensino Doctum |
