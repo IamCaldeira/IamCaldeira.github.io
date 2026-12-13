@@ -114,3 +114,51 @@ export function AcademyVisual() {
     </svg>
   )
 }
+
+export function ArgosVisual() {
+  const mover = !parado()
+  return (
+    <svg className="vis vis--argos" viewBox="0 0 560 500" role="img" aria-label="Celular lê o código de barras da plaqueta patrimonial e confirma o bem salvo">
+      <defs>
+        <pattern id="argos-grade" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M24 0H0V24" fill="none" stroke="rgba(190,191,225,.07)" />
+        </pattern>
+      </defs>
+      <rect width="560" height="500" fill="url(#argos-grade)" />
+
+      <rect className="ag-placa" x="32" y="200" width="254" height="102" rx="4" />
+      <circle className="ag-parafuso" cx="46" cy="214" r="3" /><circle className="ag-parafuso" cx="272" cy="214" r="3" />
+      <circle className="ag-parafuso" cx="46" cy="288" r="3" /><circle className="ag-parafuso" cx="272" cy="288" r="3" />
+      <text className="ag-label" x="159" y="222" textAnchor="middle">PLAQUETA PATRIMONIAL</text>
+      <path className="ag-barras" d="M54 231v41m6-41v41m8-41v41m11-41v41m6-41v41m9-41v41m7-41v41m11-41v41m6-41v41m9-41v41m7-41v41m12-41v41m6-41v41m9-41v41m7-41v41m12-41v41m7-41v41m10-41v41m6-41v41m12-41v41m7-41v41m8-41v41m11-41v41m7-41v41m9-41v41m7-41v41m11-41v41m7-41v41m8-41v41m11-41v41m7-41v41" />
+      <rect className="ag-laser-line" x="53" y="250" width="212" height="2" rx="1" />
+      <text className="ag-label" x="159" y="289" textAnchor="middle">004281 · LIDO</text>
+
+      <rect className="ag-phone" x="390" y="122" width="138" height="256" rx="21" />
+      <rect className="ag-screen" x="401" y="137" width="116" height="226" rx="11" />
+      <rect className="ag-speaker" x="438" y="128" width="42" height="4" rx="2" />
+      <circle cx="459" cy="143" r="3" fill="#8ea2ff" />
+      <text className="ag-label" x="459" y="159" textAnchor="middle">VISTORIA ARGOS</text>
+      <rect className="ag-preview" x="418" y="171" width="82" height="54" rx="3" />
+      <path className="ag-preview-bars" d="M425 180v35m6-35v35m8-35v35m7-35v35m9-35v35m6-35v35m10-35v35m6-35v35m8-35v35m6-35v35" />
+      <text className="ag-label ag-counter-a" x="459" y="246" textAnchor="middle">03 / 12 BENS</text>
+      <text className="ag-label ag-counter-b" x="459" y="246" textAnchor="middle">04 / 12 BENS</text>
+      <circle className="ag-check-halo" cx="459" cy="273" r="18" />
+      <path className="ag-check" d="m451 273 6 6 12-14" />
+      <text className="ag-green" x="459" y="312" textAnchor="middle">SALVO</text>
+      <g className="ag-next">
+        <path d="M420 335h78m-8-7 8 7-8 7" />
+        <text className="ag-label" x="459" y="354" textAnchor="middle">PRÓXIMO BEM</text>
+      </g>
+
+      <circle className="ag-camera" cx="399" cy="250" r="8" />
+      <circle className="ag-camera-core" cx="399" cy="250" r="2" />
+      <path className="ag-beam" d="M399 250H291" />
+      <path className="ag-arrow" d="m286 250 10-5v10z" />
+      {mover && <circle className="ag-packet" r="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M399 250H293" /></circle>}
+
+      <text className="ag-legend" x="32" y="468">CÂMERA → CÓDIGO → BEM SALVO</text>
+      <text className="ag-legend" x="528" y="468" textAnchor="end">LEITURA PATRIMONIAL · ARGOS</text>
+    </svg>
+  )
+}

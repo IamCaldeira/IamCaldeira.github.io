@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Cursor, FieldCanvas, Progress } from './components/Efeitos'
 import { Icon, Mark } from './components/Icon'
-import { AcademyVisual, PharosVisual } from './components/Visuais'
+import { AcademyVisual, ArgosVisual, PharosVisual } from './components/Visuais'
 import './visuais.css'
 import {
   argos, conhecimentos, contato, integrador, interesses, metodo, oportunidades, perfil, projetos, sobre, trajetoria,
@@ -243,15 +243,8 @@ export default function App() {
                   <div><span>O problema</span><p>{argos.problema[0]}</p><p style={{ marginTop: 12 }}>{argos.problema[1]}</p></div>
                   <div><span>A solução proposta</span><p>{ARGOS.descricao}</p></div>
                 </div>
-                <div className="argos__orbit magnet" aria-label="Diagrama conceitual da integração do Argos">
-                  <div className="orbit-system">
-                    <div className="orbit-system__ring ring-a"><i /><i /><i /></div>
-                    <div className="orbit-system__ring ring-b"><i /><i /></div>
-                    <div className="orbit-system__center"><b>A</b><small>ARGOS<br />CORE</small></div>
-                    <div className="satellite satellite--mobile"><Icon name="camera" /><span>Android</span><small>campo · offline</small></div>
-                    <div className="satellite satellite--server"><Icon name="sync" /><span>Servidor</span><small>sincronização</small></div>
-                    <div className="satellite satellite--web"><Icon name="report" /><span>Sistema web</span><small>gestão · relatórios</small></div>
-                  </div>
+                <div className="argos__visual magnet">
+                  <ArgosVisual />
                 </div>
               </div>
               <div className="argos__flow">
